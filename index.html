@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soziale Arbeit in Deutschland — Karriereguide</title>
+  <style>
+    :root {
+      --primary: #1a5276;
+      --accent: #2e86c1;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --text-light: #5d6d7e;
+      --border: #d5dbdb;
+      --success: #27ae60;
+      --highlight: #ebf5fb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      padding: 4rem 2rem 3rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.4rem; margin-bottom: 0.5rem; font-weight: 700; }
+    .hero p { font-size: 1.15rem; opacity: 0.9; max-width: 650px; margin: 0 auto; }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* Nav */
+    .toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--primary); }
+    .toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .toc a {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      background: var(--highlight);
+      color: var(--accent);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .toc a:hover { background: var(--accent); color: white; }
+
+    /* Sections */
+    section { margin-bottom: 2.5rem; }
+    section h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+    section h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin: 1.2rem 0 0.5rem;
+    }
+    p, li { margin-bottom: 0.5rem; }
+
+    /* Cards grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .card h4 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .card .subtitle {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .card p, .card li { font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.3rem; }
+    .card ul { padding-left: 1.1rem; }
+
+    /* Salary table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td { padding: 0.65rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary); color: white; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) { background: var(--highlight); }
+
+    /* Stats bar */
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .stat {
+      flex: 1;
+      min-width: 180px;
+      background: var(--highlight);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .stat .number { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+    .stat .label { font-size: 0.85rem; color: var(--text-light); }
+
+    /* Orgs list */
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .org {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+    }
+    .org strong { color: var(--primary); }
+    .org span { display: block; font-size: 0.85rem; color: var(--text-light); }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      background: var(--success);
+      color: white;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.7rem; }
+      .hero { padding: 2.5rem 1.2rem 2rem; }
+      .container { padding: 1.2rem 1rem; }
+      .cards { grid-template-columns: 1fr; }
+      .stats { flex-direction: column; }
+      table { font-size: 0.82rem; }
+      th, td { padding: 0.5rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Soziale Arbeit in Deutschland</h1>
+  <p>Der umfassende Karriereguide: Berufsfelder, Gehalt, Ausbildung und Perspektiven für Sozialarbeiter*innen</p>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Inhalt</h2>
+    <ul>
+      <li><a href="#ausbildung">Ausbildung</a></li>
+      <li><a href="#anerkennung">Staatliche Anerkennung</a></li>
+      <li><a href="#berufsfelder">Berufsfelder</a></li>
+      <li><a href="#gehalt">Gehalt</a></li>
+      <li><a href="#arbeitsmarkt">Arbeitsmarkt</a></li>
+      <li><a href="#organisationen">Organisationen</a></li>
+    </ul>
+  </nav>
+
+  <!-- AUSBILDUNG -->
+  <section id="ausbildung">
+    <h2>Ausbildungswege</h2>
+    <h3>Bachelor of Arts — Soziale Arbeit <span class="badge">Standard</span></h3>
+    <p>Der Hauptzugang zum Beruf ist ein <strong>B.A. Soziale Arbeit</strong> (oder Sozialpädagogik) an einer Fachhochschule (FH) oder Hochschule für angewandte Wissenschaften (HAW). Das Studium dauert <strong>7 Semester (3,5 Jahre)</strong> inklusive Praxissemester. Über 150 Programme deutschlandweit.</p>
+
+    <h3>Master of Arts</h3>
+    <p>Spezialisierung durch einen Master (2–4 Semester), z.B. in Klinischer Sozialarbeit, Sozialmanagement, International Social Work oder Community Work. Auch als Fernstudium möglich (SRH, HFH, Euro FH).</p>
+
+    <h3>Verwandte Studiengänge</h3>
+    <ul>
+      <li><strong>Sozialpädagogik</strong> — oft gemeinsam mit Soziale Arbeit gelehrt, gleiche Berufsaussichten</li>
+      <li><strong>Heilpädagogik</strong> — Schwerpunkt Behinderung und Inklusion</li>
+      <li><strong>Sozialwirtschaft / Sozialmanagement</strong> — Management-orientiert</li>
+      <li><strong>Erziehungswissenschaft</strong> — breiteres Bildungsspektrum</li>
+    </ul>
+    <p><em>Hinweis: Es gibt keine Berufsausbildung (duales System) für Sozialarbeiter*innen — ein Hochschulstudium ist erforderlich.</em></p>
+  </section>
+
+  <!-- ANERKENNUNG -->
+  <section id="anerkennung">
+    <h2>Staatliche Anerkennung</h2>
+    <p>Der Titel <strong>„Staatlich anerkannte/r Sozialarbeiter/in"</strong> ist gesetzlich geschützt und für die meisten Positionen im öffentlichen Dienst (besonders Jugendamt, ASD) erforderlich.</p>
+    <h3>Wie erhält man sie?</h3>
+    <ul>
+      <li><strong>Die meisten Bundesländer:</strong> Direkt nach Abschluss eines akkreditierten FH/HAW-Bachelorstudiums mit Praxissemester</li>
+      <li><strong>Einige Bundesländer (z.B. Niedersachsen):</strong> Zusätzliches <strong>Anerkennungsjahr</strong> — 12 Monate betreute Praxis + Kolloquium</li>
+      <li>Die Anerkennung ist landesrechtlich geregelt, aber bundesweit gültig</li>
+    </ul>
+  </section>
+
+  <!-- BERUFSFELDER -->
+  <section id="berufsfelder">
+    <h2>Berufsfelder</h2>
+    <p>Deutschland bietet eine der vielfältigsten Sozialarbeitslandschaften weltweit. Hier sind die wichtigsten Arbeitsfelder:</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <h4>Jugendamt / ASD</h4>
+        <div class="subtitle">Allgemeiner Sozialer Dienst</div>
+        <ul>
+          <li>Kinderschutz (§8a SGB VIII)</li>
+          <li>Familienberatung &amp; Pflegekinder</li>
+          <li>Jugendgerichtshilfe</li>
+          <li>Inobhutnahme</li>
+        </ul>
+        <p>Arbeitgeber: Kommunale Jugendämter</p>
+      </div>
+
+      <div class="card">
+        <h4>Schulsozialarbeit</h4>
+        <div class="subtitle">Schule &amp; Bildung</div>
+        <ul>
+          <li>Beratung von Schüler*innen</li>
+          <li>Konfliktmediation</li>
+          <li>Gewaltprävention</li>
+          <li>Kooperation mit Lehrkräften</li>
+        </ul>
+        <p>Stark wachsendes Feld seit den 2000ern</p>
+      </div>
+
+      <div class="card">
+        <h4>Klinische Sozialarbeit</h4>
+        <div class="subtitle">Gesundheitswesen</div>
+        <ul>
+          <li>Entlassungsmanagement</li>
+          <li>Beratung schwer erkrankter Patient*innen</li>
+          <li>Zusammenarbeit mit Krankenkassen</li>
+        </ul>
+        <p>Arbeitgeber: Krankenhäuser, Reha-Kliniken, Hospize</p>
+      </div>
+
+      <div class="card">
+        <h4>Migrationsberatung</h4>
+        <div class="subtitle">Migration &amp; Flucht</div>
+        <ul>
+          <li>Rechts- und Integrationsberatung</li>
+          <li>Sprachförderung</li>
+          <li>Wohnungssuche &amp; Familiennachzug</li>
+        </ul>
+        <p>Arbeitgeber: AWO, Caritas, Diakonie, DRK</p>
+      </div>
+
+      <div class="card">
+        <h4>Suchtberatung</h4>
+        <div class="subtitle">Abhängigkeitshilfe</div>
+        <ul>
+          <li>Beratung bei Alkohol-, Drogen-, Spielsucht</li>
+          <li>Prävention &amp; Nachsorge</li>
+          <li>Angehörigenarbeit</li>
+        </ul>
+        <p>Zusatzqualifikation oft erwünscht (z.B. systemische Beratung)</p>
+      </div>
+
+      <div class="card">
+        <h4>Altenhilfe</h4>
+        <div class="subtitle">Seniorenarbeit</div>
+        <ul>
+          <li>Psychosoziale Beratung älterer Menschen</li>
+          <li>Demenz-Begleitung</li>
+          <li>Prävention von Alterseinsamkeit</li>
+        </ul>
+        <p>Wachstumsfeld durch demografischen Wandel</p>
+      </div>
+
+      <div class="card">
+        <h4>Behindertenhilfe</h4>
+        <div class="subtitle">Inklusion &amp; Teilhabe</div>
+        <ul>
+          <li>Betreutes Wohnen</li>
+          <li>Werkstätten (WfbM)</li>
+          <li>Persönliche Assistenz</li>
+        </ul>
+        <p>Grundlegend reformiert durch BTHG (seit 2020)</p>
+      </div>
+
+      <div class="card">
+        <h4>Bewährungshilfe</h4>
+        <div class="subtitle">Justiz &amp; Resozialisierung</div>
+        <ul>
+          <li>Betreuung von Bewährungsprobanden</li>
+          <li>Reintegration nach Haft</li>
+          <li>Gerichtshilfe</li>
+        </ul>
+        <p>Arbeitgeber: Landesjustizministerien</p>
+      </div>
+
+      <div class="card">
+        <h4>Wohnungslosenhilfe</h4>
+        <div class="subtitle">Obdachlosigkeit &amp; Armut</div>
+        <ul>
+          <li>Notunterkünfte &amp; Streetwork</li>
+          <li>Beratung zu Wohnen &amp; Schulden</li>
+          <li>Housing-First-Programme</li>
+        </ul>
+        <p>Nat. Aktionsplan: Obdachlosigkeit bis 2030 beenden</p>
+      </div>
+
+      <div class="card">
+        <h4>Familienberatung</h4>
+        <div class="subtitle">Erziehungs- &amp; Paarberatung</div>
+        <ul>
+          <li>Familien in Krisen</li>
+          <li>Trennung &amp; Scheidung</li>
+          <li>Erziehungsberatung (§28 SGB VIII)</li>
+        </ul>
+        <p>Interdisziplinäre Teams (Psycholog*innen, Pädagog*innen)</p>
+      </div>
+
+      <div class="card">
+        <h4>Gemeinwesenarbeit</h4>
+        <div class="subtitle">Stadtteil &amp; Quartier</div>
+        <ul>
+          <li>Quartiersmanagement</li>
+          <li>Nachbarschaftsentwicklung</li>
+          <li>Interkulturelle Arbeit</li>
+        </ul>
+        <p>Förderprogramme: Soziale Stadt, ESF, BIWAQ</p>
+      </div>
+
+      <div class="card">
+        <h4>Betriebliche Sozialarbeit</h4>
+        <div class="subtitle">Unternehmen &amp; EAP</div>
+        <ul>
+          <li>Mitarbeiter*innenberatung</li>
+          <li>BEM (Eingliederungsmanagement)</li>
+          <li>Mental Health am Arbeitsplatz</li>
+        </ul>
+        <p>Überdurchschnittlich vergütet, wachsende Nachfrage</p>
+      </div>
+
+    </div>
+
+    <h3>Weitere Arbeitsfelder</h3>
+    <ul>
+      <li>Straßensozialarbeit / Mobile Jugendarbeit</li>
+      <li>Frauenhäuser / Opferschutz</li>
+      <li>Hospizarbeit / Palliativbegleitung</li>
+      <li>Internationale Soziale Arbeit / Entwicklungshilfe</li>
+      <li>Sozialpsychiatrischer Dienst (SpDi)</li>
+      <li>Forschung und Lehre</li>
+    </ul>
+  </section>
+
+  <!-- GEHALT -->
+  <section id="gehalt">
+    <h2>Gehalt &amp; Vergütung</h2>
+    <p>Die meisten Sozialarbeiter*innen im öffentlichen Dienst werden nach <strong>TVöD SuE</strong> (Sozial- und Erziehungsdienst) vergütet. Kirchliche Träger nutzen die AVR, freie Träger orientieren sich daran.</p>
+
+    <h3>TVöD SuE Entgeltgruppen (2025)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Entgeltgruppe</th>
+          <th>Beschreibung</th>
+          <th>Einstieg (Stufe 1)</th>
+          <th>Erfahren (Stufe 6)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>S 11b</strong></td>
+          <td>Sozialarbeiter*in mit staatl. Anerkennung</td>
+          <td>3.808 &euro;</td>
+          <td>5.292 &euro;</td>
+        </tr>
+        <tr>
+          <td><strong>S 12</strong></td>
+          <td>+ schwierige Tätigkeit</td>
+          <td>3.860 &euro;</td>
+          <td>5.306 &euro;</td>
+        </tr>
+        <tr>
+          <td><strong>S 14</strong></td>
+          <td>ASD / Kinderschutz (Garantenstellung)</td>
+          <td>3.962 &euro;</td>
+          <td>5.498 &euro;</td>
+        </tr>
+        <tr>
+          <td><strong>S 15</strong></td>
+          <td>Senior- / Spezialistenrollen</td>
+          <td>4.001 &euro;</td>
+          <td>5.665 &euro;</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Alle Beträge brutto/Monat. Zusätzlich: SuE-Zulage (~180 &euro;/Monat). Nächste Erhöhung: +2,8% (min. 100 &euro;) ab Mai 2026.</em></p>
+
+    <h3>Gehalt nach Karrierestufe</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Karrierestufe</th>
+          <th>Brutto/Monat</th>
+          <th>Brutto/Jahr (ca.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Berufseinsteiger*in</td>
+          <td>3.800 – 4.200 &euro;</td>
+          <td>45.600 – 50.400 &euro;</td>
+        </tr>
+        <tr>
+          <td>5–10 Jahre Erfahrung</td>
+          <td>4.400 – 4.900 &euro;</td>
+          <td>52.800 – 58.800 &euro;</td>
+        </tr>
+        <tr>
+          <td>10+ Jahre Erfahrung</td>
+          <td>5.100 – 5.700 &euro;</td>
+          <td>61.200 – 68.400 &euro;</td>
+        </tr>
+        <tr>
+          <td>Teamleitung / Senior</td>
+          <td>5.500 – 6.500+ &euro;</td>
+          <td>66.000 – 78.000+ &euro;</td>
+        </tr>
+        <tr>
+          <td>Betriebliche Sozialarbeit</td>
+          <td>4.500 – 6.000 &euro;</td>
+          <td>54.000 – 72.000 &euro;</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Netto entspricht ca. 60–65% des Bruttogehalts (je nach Steuerklasse und Kirchensteuer).</em></p>
+  </section>
+
+  <!-- ARBEITSMARKT -->
+  <section id="arbeitsmarkt">
+    <h2>Arbeitsmarkt &amp; Perspektiven</h2>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="number">26.400+</div>
+        <div class="label">Unbesetzte Stellen (2024)</div>
+      </div>
+      <div class="stat">
+        <div class="number">&lt; 3%</div>
+        <div class="label">Arbeitslosenquote</div>
+      </div>
+      <div class="stat">
+        <div class="number">#1</div>
+        <div class="label">Größte Fachkräftelücke in Deutschland</div>
+      </div>
+    </div>
+
+    <h3>Warum so hohe Nachfrage?</h3>
+    <ul>
+      <li><strong>Demografischer Wandel:</strong> Babyboomer-Generation geht in Rente, zu wenig Nachwuchs</li>
+      <li><strong>Erweiterte Gesetze:</strong> SGB-VIII-Reform, BTHG, Ausbau der Schulsozialarbeit</li>
+      <li><strong>Migration:</strong> Anhaltend hoher Bedarf an Integrationsberatung</li>
+      <li><strong>Mental Health:</strong> Post-COVID Anstieg der Nachfrage nach Beratung</li>
+      <li><strong>Kinderschutz:</strong> Strengere §8a-Umsetzung erfordert mehr ASD-Personal</li>
+      <li><strong>Alternde Gesellschaft:</strong> Wachsender Bedarf in der Altenhilfe</li>
+    </ul>
+
+    <h3>Regionale Schwerpunkte</h3>
+    <p>Besonders hoher Bedarf in den <strong>östlichen Bundesländern</strong> (Brandenburg, Sachsen-Anhalt, Thüringen), in <strong>Großstädten</strong> mit hoher Migrationsquote (Berlin, Hamburg, München, Frankfurt) sowie in <strong>ländlichen Gebieten</strong> mit Infrastrukturdefiziten.</p>
+
+    <h3>Karrieremobilität</h3>
+    <p>Qualifizierte Sozialarbeiter*innen können flexibel zwischen Feldern wechseln (z.B. Jugendamt &rarr; Schulsozialarbeit &rarr; Betriebliche Sozialarbeit). Weiterbildungen erhöhen Gehalt und Optionen erheblich.</p>
+  </section>
+
+  <!-- ORGANISATIONEN -->
+  <section id="organisationen">
+    <h2>Wichtige Organisationen</h2>
+
+    <h3>Berufsverband</h3>
+    <div class="org-grid">
+      <div class="org">
+        <strong>DBSH</strong>
+        <span>Deutscher Berufsverband für Soziale Arbeit — größter Fach- und Berufsverband, Mitglied der IFSW</span>
+      </div>
+    </div>
+
+    <h3>Die 6 Spitzenverbände der Freien Wohlfahrtspflege (BAGFW)</h3>
+    <div class="org-grid">
+      <div class="org"><strong>AWO</strong><span>Arbeiterwohlfahrt</span></div>
+      <div class="org"><strong>Caritas</strong><span>Deutscher Caritasverband (DCV)</span></div>
+      <div class="org"><strong>Diakonie</strong><span>Diakonisches Werk</span></div>
+      <div class="org"><strong>DRK</strong><span>Deutsches Rotes Kreuz</span></div>
+      <div class="org"><strong>Der Paritätische</strong><span>Paritätischer Wohlfahrtsverband</span></div>
+      <div class="org"><strong>ZWST</strong><span>Zentralwohlfahrtsstelle der Juden in Deutschland</span></div>
+    </div>
+
+    <h3>Gewerkschaften</h3>
+    <div class="org-grid">
+      <div class="org"><strong>ver.di</strong><span>Hauptgewerkschaft für TVöD/TV-L Verhandlungen</span></div>
+      <div class="org"><strong>GEW</strong><span>Gewerkschaft Erziehung und Wissenschaft</span></div>
+      <div class="org"><strong>dbb</strong><span>Beamtenbund und Tarifunion</span></div>
+    </div>
+
+    <h3>Wissenschaft &amp; Fachportale</h3>
+    <div class="org-grid">
+      <div class="org"><strong>DGSA</strong><span>Deutsche Gesellschaft für Soziale Arbeit — Fachgesellschaft</span></div>
+      <div class="org"><strong>ISS Frankfurt</strong><span>Institut für Sozialarbeit und Sozialpädagogik</span></div>
+      <div class="org"><strong>Socialnet.de</strong><span>Führendes Online-Wissensportal</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 — Soziale Arbeit in Deutschland. Erstellt als Informationsressource. Alle Gehaltsangaben basieren auf TVöD SuE 2025.</p>
+</footer>
+
+</body>
+</html>
